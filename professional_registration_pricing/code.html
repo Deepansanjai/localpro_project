@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalPro - Professional Registration - Pricing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e0e3e6",
+                        "on-primary-fixed": "#000767",
+                        "on-surface": "#1b1c1c",
+                        "on-primary-container": "#8690ee",
+                        "surface-bright": "#fbf9f8",
+                        "background": "#fbf9f8",
+                        "on-tertiary-container": "#5aa958",
+                        "on-secondary-container": "#626567",
+                        "surface-tint": "#4c56af",
+                        "secondary-fixed-dim": "#c4c7ca",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c5d4",
+                        "surface-container-high": "#eae8e7",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#343d96",
+                        "surface-container": "#f0eded",
+                        "inverse-primary": "#bdc2ff",
+                        "tertiary": "#002103",
+                        "on-surface-variant": "#454652",
+                        "secondary-fixed": "#e0e3e6",
+                        "secondary": "#5b5f61",
+                        "surface": "#fbf9f8",
+                        "tertiary-fixed": "#a3f69c",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#191c1e",
+                        "error": "#ba1a1a",
+                        "primary": "#000666",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "tertiary-container": "#003909",
+                        "on-tertiary-fixed": "#002204",
+                        "surface-variant": "#e4e2e1",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "primary-container": "#1a237e",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#88d982",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-surface": "#303030",
+                        "primary-fixed": "#e0e0ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#767683",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "on-background": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "32px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-lg": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F5F7FA; } /* Enforcing Level 0 background from guidance */
+        /* Custom Stepper styles for visual clarity */
+        .stepper-line { flex-grow: 1; height: 4px; background-color: #e4e2e1; border-radius: 2px; margin: 0 8px; transition: background-color 0.3s; }
+        .stepper-line.active { background-color: #000666; }
+        .step-circle { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Inter'; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+        .step-circle.completed { background-color: #5aa958; color: #ffffff; }
+        .step-circle.active { background-color: #000666; color: #ffffff; box-shadow: 0 0 0 4px #e0e0ff; }
+        .step-circle.pending { background-color: #e4e2e1; color: #767683; border: 2px solid #e4e2e1; }
+    </style>
+</head>
+<body class="min-h-screen text-on-surface font-body-lg flex flex-col">
+<!-- Top App Bar (Transactional variant - stripped down as per Shell Visibility Rule) -->
+<header class="bg-surface border-b border-outline-variant py-md px-gutter flex items-center justify-center sticky top-0 z-10">
+<div class="font-headline-md text-headline-md font-bold text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+            LocalPro
+        </div>
+</header>
+<main class="flex-grow flex items-center justify-center p-gutter">
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-[16px] shadow-[0px_2px_4px_rgba(26,35,126,0.05)] p-xl border border-surface-container-highest">
+<!-- Progress Stepper -->
+<div class="mb-xxl">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Step 5 of 6</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Pricing Settings</span>
+</div>
+<div class="flex items-center">
+<div class="step-circle completed">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="stepper-line active"></div>
+<div class="step-circle completed">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="stepper-line active"></div>
+<div class="step-circle completed">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="stepper-line active"></div>
+<div class="step-circle completed">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="stepper-line active"></div>
+<div class="step-circle active">5</div>
+<div class="stepper-line"></div>
+<div class="step-circle pending">6</div>
+</div>
+</div>
+<!-- Header Content -->
+<div class="text-center mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Set Your Pricing Range</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+                    Establish clear expectations for your clients. Setting an accurate minimum and maximum hourly rate helps match you with the right jobs.
+                </p>
+</div>
+<!-- Form -->
+<form class="space-y-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Minimum Price Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="minPrice">Minimum Hourly Rate</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-md text-on-surface-variant">
+                                $
+                            </span>
+<input class="w-full bg-[#F5F7FA] border border-outline-variant text-on-surface font-body-lg rounded-lg pl-xl pr-md py-sm focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none" id="minPrice" min="1" name="minPrice" placeholder="e.g. 45" required="" type="number"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm">The lowest rate you charge for standard services.</p>
+</div>
+<!-- Maximum Price Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="maxPrice">Maximum Hourly Rate</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-md text-on-surface-variant">
+                                $
+                            </span>
+<input class="w-full bg-[#F5F7FA] border border-outline-variant text-on-surface font-body-lg rounded-lg pl-xl pr-md py-sm focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none" id="maxPrice" min="1" name="maxPrice" placeholder="e.g. 120" required="" type="number"/>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm">Your premium rate for specialized or emergency work.</p>
+</div>
+</div>
+<!-- AI Suggestion Callout (using Sparkle icon as per guidance) -->
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-md flex items-start gap-md mt-lg">
+<span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-xs">Market Insight</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Based on your skills (Plumbing, Level 3) in your area, professionals typically charge between $65 - $95 per hour. Setting rates within this range can increase your booking rate by up to 25%.
+                        </p>
+</div>
+</div>
+<!-- Actions -->
+<div class="pt-xl mt-xl border-t border-surface-container-highest flex justify-between items-center">
+<button class="px-lg py-sm rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors flex items-center gap-xs border border-outline-variant" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                        Back
+                    </button>
+<button class="px-xl py-sm rounded-lg bg-[#1A237E] text-white font-label-lg text-label-lg hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-xs shadow-sm" type="submit">
+                        Next Step
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+</body></html>

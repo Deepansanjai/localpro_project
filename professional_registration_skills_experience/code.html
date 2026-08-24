@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Professional Registration - Step 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#e0e3e6",
+                      "on-primary-fixed": "#000767",
+                      "on-surface": "#1b1c1c",
+                      "on-primary-container": "#8690ee",
+                      "surface-bright": "#fbf9f8",
+                      "background": "#fbf9f8",
+                      "on-tertiary-container": "#5aa958",
+                      "on-secondary-container": "#626567",
+                      "surface-tint": "#4c56af",
+                      "secondary-fixed-dim": "#c4c7ca",
+                      "surface-container-highest": "#e4e2e1",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c6c5d4",
+                      "surface-container-high": "#eae8e7",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#343d96",
+                      "surface-container": "#f0eded",
+                      "inverse-primary": "#bdc2ff",
+                      "tertiary": "#002103",
+                      "on-surface-variant": "#454652",
+                      "secondary-fixed": "#e0e3e6",
+                      "secondary": "#5b5f61",
+                      "surface": "#fbf9f8",
+                      "tertiary-fixed": "#a3f69c",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#191c1e",
+                      "error": "#ba1a1a",
+                      "primary": "#000666",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed-variant": "#005312",
+                      "tertiary-container": "#003909",
+                      "on-tertiary-fixed": "#002204",
+                      "surface-variant": "#e4e2e1",
+                      "surface-container-low": "#f5f3f3",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "primary-container": "#1a237e",
+                      "inverse-on-surface": "#f2f0f0",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#88d982",
+                      "error-container": "#ffdad6",
+                      "surface-dim": "#dcd9d9",
+                      "inverse-surface": "#303030",
+                      "primary-fixed": "#e0e0ff",
+                      "on-error-container": "#93000a",
+                      "outline": "#767683",
+                      "on-secondary-fixed-variant": "#44474a",
+                      "on-background": "#1b1c1c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "xl": "32px",
+                      "xxl": "48px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "container-max": "1280px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-lg": ["Inter"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- Top App Bar (Modified for transactional flow - limited nav) -->
+<header class="bg-surface shadow-sm full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-gutter py-base max-w-container-max mx-auto">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="construction">construction</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">LocalPro</span>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm">
+                Registration Help <span class="material-symbols-outlined text-[16px] align-middle ml-1" data-icon="help">help</span>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-container-max mx-auto px-gutter py-xl flex flex-col md:flex-row gap-xl items-start justify-center">
+<!-- Registration Form Card -->
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl shadow-[0px_2px_4px_rgba(26,35,126,0.05)] p-lg md:p-xl border border-outline-variant/30">
+<!-- Progress Stepper -->
+<div class="mb-xl">
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-lg text-label-lg text-primary">Step 2 of 6</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Professional Information</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+<div class="h-full bg-on-tertiary-container w-1/6 border-r border-background"></div>
+<div class="h-full bg-primary w-1/6 rounded-r-full"></div>
+<div class="h-full bg-transparent w-4/6 border-l border-dashed border-outline-variant"></div>
+</div>
+</div>
+<div class="mb-lg">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">Professional Information</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Tell us about your expertise so we can match you with the right jobs.</p>
+</div>
+<form class="space-y-lg flex flex-col">
+<!-- Service Category Selection -->
+<div class="space-y-sm">
+<label class="block font-label-lg text-label-lg text-on-surface">Primary Service Category</label>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="service_category" type="radio" value="plumbing"/>
+<div class="h-full p-md rounded-lg border-2 border-outline-variant bg-surface-bright flex flex-col items-center justify-center gap-sm transition-all duration-200 peer-checked:border-primary peer-checked:bg-primary-fixed/20 group-hover:border-primary/50 group-hover:shadow-[0px_8px_16px_rgba(26,35,126,0.08)]">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant peer-checked:text-primary transition-colors" data-icon="plumbing">plumbing</span>
+<span class="font-label-lg text-label-lg text-center text-on-surface group-hover:text-primary peer-checked:text-primary transition-colors">Plumbing</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="service_category" type="radio" value="electrical"/>
+<div class="h-full p-md rounded-lg border-2 border-outline-variant bg-surface-bright flex flex-col items-center justify-center gap-sm transition-all duration-200 peer-checked:border-primary peer-checked:bg-primary-fixed/20 group-hover:border-primary/50 group-hover:shadow-[0px_8px_16px_rgba(26,35,126,0.08)]">
+<span class="material-symbols-outlined text-3xl text-primary transition-colors" data-icon="electrical_services">electrical_services</span>
+<span class="font-label-lg text-label-lg text-center text-primary transition-colors">Electrical</span>
+</div>
+<div class="absolute top-2 right-2 text-primary opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="service_category" type="radio" value="hvac"/>
+<div class="h-full p-md rounded-lg border-2 border-outline-variant bg-surface-bright flex flex-col items-center justify-center gap-sm transition-all duration-200 peer-checked:border-primary peer-checked:bg-primary-fixed/20 group-hover:border-primary/50 group-hover:shadow-[0px_8px_16px_rgba(26,35,126,0.08)]">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant peer-checked:text-primary transition-colors" data-icon="hvac">hvac</span>
+<span class="font-label-lg text-label-lg text-center text-on-surface group-hover:text-primary peer-checked:text-primary transition-colors">HVAC</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="service_category" type="radio" value="carpentry"/>
+<div class="h-full p-md rounded-lg border-2 border-outline-variant bg-surface-bright flex flex-col items-center justify-center gap-sm transition-all duration-200 peer-checked:border-primary peer-checked:bg-primary-fixed/20 group-hover:border-primary/50 group-hover:shadow-[0px_8px_16px_rgba(26,35,126,0.08)]">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant peer-checked:text-primary transition-colors" data-icon="handyman">handyman</span>
+<span class="font-label-lg text-label-lg text-center text-on-surface group-hover:text-primary peer-checked:text-primary transition-colors">Carpentry</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="service_category" type="radio" value="cleaning"/>
+<div class="h-full p-md rounded-lg border-2 border-outline-variant bg-surface-bright flex flex-col items-center justify-center gap-sm transition-all duration-200 peer-checked:border-primary peer-checked:bg-primary-fixed/20 group-hover:border-primary/50 group-hover:shadow-[0px_8px_16px_rgba(26,35,126,0.08)]">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant peer-checked:text-primary transition-colors" data-icon="cleaning_services">cleaning_services</span>
+<span class="font-label-lg text-label-lg text-center text-on-surface group-hover:text-primary peer-checked:text-primary transition-colors">Cleaning</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="service_category" type="radio" value="other"/>
+<div class="h-full p-md rounded-lg border-2 border-outline-variant bg-surface-bright flex flex-col items-center justify-center gap-sm transition-all duration-200 peer-checked:border-primary peer-checked:bg-primary-fixed/20 group-hover:border-primary/50 group-hover:shadow-[0px_8px_16px_rgba(26,35,126,0.08)]">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant peer-checked:text-primary transition-colors" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-lg text-label-lg text-center text-on-surface group-hover:text-primary peer-checked:text-primary transition-colors">Other</span>
+</div>
+</label>
+</div>
+</div>
+<!-- AI-Assisted Skill Tags -->
+<div class="space-y-sm">
+<div class="flex justify-between items-center">
+<label class="block font-label-lg text-label-lg text-on-surface" for="skills">Specific Skills</label>
+<div class="flex items-center text-primary text-xs font-medium gap-1 bg-primary-fixed px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span> AI Suggested
+                        </div>
+</div>
+<div class="relative">
+<div class="flex items-center border border-outline-variant rounded-lg bg-surface focus-within:border-primary focus-within:ring-1 focus-within:ring-primary overflow-hidden transition-shadow">
+<span class="material-symbols-outlined text-outline ml-sm" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface placeholder:text-outline-variant py-sm px-sm" id="skills" placeholder="e.g., Panel Upgrade, Rewiring..." type="text"/>
+</div>
+<!-- Selected Skills Chips -->
+<div class="flex flex-wrap gap-2 mt-md">
+<div class="inline-flex items-center gap-1 bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant/50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Residential Wiring</span>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="close">close</span>
+</button>
+</div>
+<div class="inline-flex items-center gap-1 bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant/50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Circuit Breakers</span>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- AI Suggestions Dropdown (simulated) -->
+<div class="mt-xs p-sm bg-surface-container-low rounded-lg border border-primary/20">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">Suggested based on 'Electrical'</p>
+<div class="flex flex-wrap gap-2">
+<button class="inline-flex items-center gap-1 bg-surface-bright hover:bg-primary-fixed/50 px-3 py-1.5 rounded-full border border-primary/30 transition-colors text-primary cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+<span class="font-label-sm text-label-sm">Lighting Installation</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-surface-bright hover:bg-primary-fixed/50 px-3 py-1.5 rounded-full border border-primary/30 transition-colors text-primary cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+<span class="font-label-sm text-label-sm">Smart Home Setup</span>
+</button>
+<button class="inline-flex items-center gap-1 bg-surface-bright hover:bg-primary-fixed/50 px-3 py-1.5 rounded-full border border-primary/30 transition-colors text-primary cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+<span class="font-label-sm text-label-sm">Generators</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Years of Experience -->
+<div class="space-y-sm">
+<label class="block font-label-lg text-label-lg text-on-surface" for="experience">Years of Experience</label>
+<div class="relative">
+<select class="w-full appearance-none border border-outline-variant rounded-lg bg-surface py-sm pl-sm pr-10 focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md text-on-surface transition-shadow" id="experience">
+<option disabled="" value="">Select experience level</option>
+<option value="1">Less than 1 year</option>
+<option value="1-3">1 - 3 years</option>
+<option value="3-5">3 - 5 years</option>
+<option selected="" value="5-10">5 - 10 years</option>
+<option value="10+">10+ years</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Navigation Buttons -->
+<div class="pt-lg flex items-center justify-between border-t border-outline-variant/30 mt-lg">
+<button class="px-lg py-sm rounded-lg border border-outline-variant text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span> Back
+                    </button>
+<button class="px-lg py-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary/90 transition-colors shadow-[0px_4px_8px_rgba(26,35,126,0.15)] flex items-center gap-2" type="button">
+                        Next Step <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+</body></html>

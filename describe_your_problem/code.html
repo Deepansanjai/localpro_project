@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Help - LocalPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#f2f0f0",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "surface-container": "#f0eded",
+                      "secondary-container": "#e0e3e6",
+                      "on-primary-fixed": "#000767",
+                      "surface": "#fbf9f8",
+                      "on-background": "#1b1c1c",
+                      "tertiary-fixed-dim": "#88d982",
+                      "on-tertiary-fixed": "#002204",
+                      "surface-container-highest": "#e4e2e1",
+                      "on-error": "#ffffff",
+                      "primary": "#000666",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e4e2e1",
+                      "outline-variant": "#c6c5d4",
+                      "surface-container-high": "#eae8e7",
+                      "tertiary-container": "#003909",
+                      "error": "#ba1a1a",
+                      "secondary": "#5b5f61",
+                      "secondary-fixed": "#e0e3e6",
+                      "on-tertiary-fixed-variant": "#005312",
+                      "tertiary-fixed": "#a3f69c",
+                      "tertiary": "#002103",
+                      "on-secondary-container": "#626567",
+                      "on-tertiary-container": "#5aa958",
+                      "inverse-surface": "#303030",
+                      "secondary-fixed-dim": "#c4c7ca",
+                      "on-surface-variant": "#454652",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#1b1c1c",
+                      "surface-container-low": "#f5f3f3",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#44474a",
+                      "primary-container": "#1a237e",
+                      "on-primary-container": "#8690ee",
+                      "on-secondary-fixed": "#191c1e",
+                      "background": "#fbf9f8",
+                      "surface-bright": "#fbf9f8",
+                      "surface-tint": "#4c56af",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#343d96",
+                      "outline": "#767683",
+                      "primary-fixed": "#e0e0ff",
+                      "inverse-primary": "#bdc2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "sm": "12px",
+                      "xxl": "48px",
+                      "xl": "32px",
+                      "container-max": "1280px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "label-sm": ["Inter"],
+                      "title-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .sparkle-anim {
+            animation: pulse-sparkle 2s infinite ease-in-out;
+        }
+        @keyframes pulse-sparkle {
+            0%, 100% { opacity: 0.4; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .ai-border-glow:focus-within {
+            box-shadow: 0 0 0 2px rgba(0, 6, 102, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface docked full-width top-0 shadow-sm z-40 hidden md:block border-b-0">
+<div class="flex justify-between items-center w-full px-gutter py-base max-w-container-max mx-auto">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">LocalPro</span>
+</div>
+<div>
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional portrait of a user serving as their profile avatar, lit with bright high-key lighting against a clean, modern white background. The image evokes a sense of trust and approachability suitable for a high-end corporate application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd92b8zuD2OXgckB-CUXOET6uzOAz1dTtkoKr9HbkQc2mvGc3mx9vHt2-VIbe5KK5_Wm9e0PlPUgc5W25W1_GWkIHSBi_nJNwWzakwPHjj5WxUnyuKWRX3av8E7STSP8awOs7xINBuXHIQgdOQca18rC6pcC5OGlZR_4gNR4kxPCV4dBUri94AysR-xTHHzX8NDyzROFEn0qkcotdDzBiS-zPUV2lM8MSfbzpZjO2AkjwyzCj0T0BE"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-2xl mx-auto px-md py-lg md:py-xxl md:px-gutter mb-20 md:mb-0 flex flex-col justify-center">
+<!-- Header Section -->
+<div class="mb-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-xs flex items-center gap-sm">
+                What do you need help with?
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</h1>
+<p class="font-body-md text-body-md md:font-body-lg md:text-body-lg text-on-surface-variant">
+                Describe your problem in your own words.
+            </p>
+</div>
+<!-- Input Area -->
+<div class="relative w-full mb-lg bg-surface-container-lowest rounded-lg ai-border-glow transition-shadow duration-200" style="box-shadow: 0px 2px 4px rgba(26,35,126,0.05);">
+<div class="relative">
+<textarea class="w-full min-h-[200px] bg-surface-container-low border border-outline-variant rounded-lg p-md pb-[60px] resize-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none transition-colors" placeholder="e.g., My AC is running but the room is not getting cold."></textarea>
+<!-- Input Actions -->
+<div class="absolute bottom-base left-base right-base flex justify-between items-center">
+<div class="flex gap-xs">
+<button aria-label="Voice Input" class="p-sm rounded-full bg-surface hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button aria-label="Upload Image" class="p-sm rounded-full bg-surface hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+</div>
+<div class="text-on-surface-variant opacity-50 flex items-center px-sm">
+<span class="material-symbols-outlined text-[18px]">keyboard</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Tags -->
+<div class="mb-xxl">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-sm uppercase tracking-wider">Suggested</p>
+<div class="flex flex-wrap gap-sm">
+<button class="bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg rounded-full px-md py-sm border border-outline-variant hover:bg-secondary-container hover:text-on-surface transition-colors cursor-pointer">
+                    Leaking sink
+                </button>
+<button class="bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg rounded-full px-md py-sm border border-outline-variant hover:bg-secondary-container hover:text-on-surface transition-colors cursor-pointer">
+                    Fan not working
+                </button>
+<button class="bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg rounded-full px-md py-sm border border-outline-variant hover:bg-secondary-container hover:text-on-surface transition-colors cursor-pointer">
+                    House cleaning
+                </button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-sm mt-auto">
+<button class="bg-primary text-on-primary rounded-lg px-lg py-md font-label-lg text-label-lg flex items-center justify-center w-full relative overflow-hidden group hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-colors shadow-sm">
+<span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></span>
+<span class="material-symbols-outlined absolute left-md text-tertiary-fixed sparkle-anim" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Analyze My Problem</span>
+<span class="material-symbols-outlined absolute right-md text-tertiary-fixed sparkle-anim" style="animation-delay: 1s; font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-primary rounded-lg px-lg py-md font-label-lg text-label-lg flex items-center justify-center w-full transition-colors">
+                Select Service Manually
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="bg-surface fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 border-t-0 shadow-[0px_-2px_4px_rgba(26,35,126,0.05)] md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm mt-xs">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm mt-xs">Bookings</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm mt-xs font-bold">AI Help</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-sm text-label-sm mt-xs">Messages</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-xs">Profile</span>
+</button>
+</nav>
+<style>
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</body></html>

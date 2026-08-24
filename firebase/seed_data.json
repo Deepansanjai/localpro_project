@@ -1,0 +1,32 @@
+{
+  "categories": [
+    { "id": "cat_plumbing", "name": "Plumbing", "icon": "plumbing", "baseRate": 40 },
+    { "id": "cat_electrical", "name": "Electrical", "icon": "electrical_services", "baseRate": 35 },
+    { "id": "cat_ac", "name": "AC Repair", "icon": "ac_unit", "baseRate": 50 },
+    { "id": "cat_cleaning", "name": "Cleaning", "icon": "cleaning_services", "baseRate": 30 },
+    { "id": "cat_carpentry", "name": "Carpentry", "icon": "carpenter", "baseRate": 35 },
+    { "id": "cat_painting", "name": "Painting", "icon": "format_paint", "baseRate": 40 }
+  ],
+  "workers": [
+    {
+      "id": "w_ramesh",
+      "name": "Ramesh K.",
+      "title": "Master Plumber",
+      "category": "Plumbing",
+      "rating": 4.9,
+      "trustScore": 95,
+      "isVerified": true,
+      "hourlyRate": 45
+    },
+    {
+      "id": "w_priya",
+      "name": "Priya S.",
+      "title": "Senior Electrician",
+      "category": "Electrical",
+      "rating": 4.8,
+      "trustScore": 92,
+      "isVerified": true,
+      "hourlyRate": 40
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalPro - Professional Registration - Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e0e3e6",
+                        "on-primary-fixed": "#000767",
+                        "on-surface": "#1b1c1c",
+                        "on-primary-container": "#8690ee",
+                        "surface-bright": "#fbf9f8",
+                        "background": "#fbf9f8",
+                        "on-tertiary-container": "#5aa958",
+                        "on-secondary-container": "#626567",
+                        "surface-tint": "#4c56af",
+                        "secondary-fixed-dim": "#c4c7ca",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c6c5d4",
+                        "surface-container-high": "#eae8e7",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#343d96",
+                        "surface-container": "#f0eded",
+                        "inverse-primary": "#bdc2ff",
+                        "tertiary": "#002103",
+                        "on-surface-variant": "#454652",
+                        "secondary-fixed": "#e0e3e6",
+                        "secondary": "#5b5f61",
+                        "surface": "#fbf9f8",
+                        "tertiary-fixed": "#a3f69c",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#191c1e",
+                        "error": "#ba1a1a",
+                        "primary": "#000666",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "tertiary-container": "#003909",
+                        "on-tertiary-fixed": "#002204",
+                        "surface-variant": "#e4e2e1",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "primary-container": "#1a237e",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#88d982",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dcd9d9",
+                        "inverse-surface": "#303030",
+                        "primary-fixed": "#e0e0ff",
+                        "on-error-container": "#93000a",
+                        "outline": "#767683",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "on-background": "#1b1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "xl": "32px",
+                        "xxl": "48px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "container-max": "1280px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-lg": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #fbf9f8; /* background */
+            color: #1b1c1c; /* on-background */
+        }
+        .upload-zone {
+            transition: all 0.3s ease;
+        }
+        .upload-zone.dragover {
+            background-color: #e0e0ff; /* primary-fixed */
+            border-color: #1a237e; /* primary-container */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-background bg-background">
+<!-- Top Navigation (Transactional, no shell nav) -->
+<header class="bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-gutter py-base max-w-container-max mx-auto">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-2xl">location_on</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">LocalPro</span>
+</div>
+<!-- Intentionally missing profile avatar or complex nav for transactional flow -->
+</div>
+</header>
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-xl">
+<div class="max-w-3xl mx-auto">
+<!-- Progress Stepper -->
+<div class="mb-xl">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Step 6 of 6</span>
+<span class="font-label-lg text-label-lg text-primary">Verification</span>
+</div>
+<div class="flex gap-xs h-2">
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-primary rounded-full"></div>
+</div>
+</div>
+<!-- Page Header -->
+<div class="mb-xl text-center">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-md">Final Verification</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    To maintain trust and security on LocalPro, we require verification of your identity and qualifications. Your documents are securely encrypted.
+                </p>
+</div>
+<!-- Document Upload Sections (Bento-style layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-xl">
+<!-- Government ID (Full width span on mobile, half on desktop) -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_2px_4px_rgba(26,35,126,0.05)] border border-outline-variant flex flex-col h-full col-span-1 md:col-span-2">
+<div class="flex items-start gap-md mb-md">
+<div class="bg-primary-container p-sm rounded-full text-on-primary-container flex-shrink-0">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Government ID</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Upload a clear photo of your Driver's License, Passport, or State ID.</p>
+</div>
+</div>
+<div class="upload-zone mt-auto border-2 border-dashed border-outline-variant rounded-lg p-xl flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-4xl text-outline mb-sm group-hover:text-primary transition-colors">cloud_upload</span>
+<p class="font-label-lg text-label-lg text-on-surface mb-xs">Drag and drop or <span class="text-primary underline">browse</span></p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">JPG, PNG or PDF (Max 5MB)</p>
+<input accept="image/*,.pdf" class="hidden" type="file"/>
+</div>
+</div>
+<!-- Skill Certificates -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_2px_4px_rgba(26,35,126,0.05)] border border-outline-variant flex flex-col h-full">
+<div class="flex items-start gap-md mb-md">
+<div class="bg-surface-container p-sm rounded-full text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined">workspace_premium</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Licenses &amp; Certs</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Trade licenses or relevant certifications.</p>
+</div>
+</div>
+<div class="upload-zone mt-auto border-2 border-dashed border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-2xl text-outline mb-xs group-hover:text-primary transition-colors">add_photo_alternate</span>
+<p class="font-label-lg text-label-lg text-primary underline">Upload File</p>
+<input accept="image/*,.pdf" class="hidden" multiple="" type="file"/>
+</div>
+</div>
+<!-- Experience Proof -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_2px_4px_rgba(26,35,126,0.05)] border border-outline-variant flex flex-col h-full">
+<div class="flex items-start gap-md mb-md">
+<div class="bg-surface-container p-sm rounded-full text-on-surface flex-shrink-0">
+<span class="material-symbols-outlined">work_history</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Experience Proof</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Resume, portfolios, or previous client references.</p>
+</div>
+</div>
+<div class="upload-zone mt-auto border-2 border-dashed border-outline-variant rounded-lg p-md flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors group">
+<span class="material-symbols-outlined text-2xl text-outline mb-xs group-hover:text-primary transition-colors">add_photo_alternate</span>
+<p class="font-label-lg text-label-lg text-primary underline">Upload File</p>
+<input accept="image/*,.pdf" class="hidden" multiple="" type="file"/>
+</div>
+</div>
+</div>
+<!-- Trust Badge Area -->
+<div class="bg-surface-container-low rounded-xl p-md flex items-center justify-center gap-sm mb-xl text-on-surface-variant">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-body-md text-body-md">Your documents are encrypted and securely stored. They are never shared publicly.</span>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-md justify-between items-center border-t border-outline-variant pt-lg">
+<button class="w-full sm:w-auto px-lg py-sm rounded-lg border border-outline-variant text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+                    Back
+                </button>
+<button class="w-full sm:w-auto px-xl py-sm rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-on-primary-fixed transition-colors shadow-[0px_2px_4px_rgba(26,35,126,0.05)] flex items-center justify-center gap-xs">
+                    Submit Application
+                    <span class="material-symbols-outlined text-lg">check_circle</span>
+</button>
+</div>
+</div>
+</main>
+<script>
+        // Simple script to handle drag and drop visual states (simulated)
+        const uploadZones = document.querySelectorAll('.upload-zone');
+        
+        uploadZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('dragover');
+            });
+            
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('dragover');
+            });
+            
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('dragover');
+                // Simulate file added state
+                const textSpan = zone.querySelector('p.text-primary, span.text-primary');
+                if(textSpan) {
+                     textSpan.textContent = "File added";
+                     const icon = zone.querySelector('.material-symbols-outlined');
+                     if(icon) {
+                         icon.textContent = "check_circle";
+                         icon.classList.remove('text-outline');
+                         icon.classList.add('text-tertiary-container');
+                     }
+                }
+            });
+            
+            zone.addEventListener('click', () => {
+                 const fileInput = zone.querySelector('input[type="file"]');
+                 if(fileInput) fileInput.click();
+            })
+        });
+    </script>
+</body></html>

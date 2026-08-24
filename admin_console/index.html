@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>LocalPro - Production Web Admin Console</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#000666",
+                        "primary-container": "#1a237e",
+                        "on-primary-container": "#8690ee",
+                        "primary-fixed": "#e0e0ff",
+                        "primary-fixed-dim": "#bdc2ff",
+                        surface: "#fbf9f8",
+                        "surface-container-low": "#f5f3f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#eae8e7",
+                        "on-surface": "#1b1c1c",
+                        "on-surface-variant": "#454652",
+                        "outline-variant": "#c6c5d4",
+                        "tertiary-fixed": "#a3f69c",
+                        "on-tertiary-fixed-variant": "#005312",
+                        error: "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-sans min-h-screen flex">
+    <!-- Sidebar Navigation -->
+    <aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 z-40">
+        <div class="mb-8 px-2">
+            <h1 class="text-2xl font-bold text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-3xl">local_activity</span>
+                LocalPro Admin
+            </h1>
+            <p class="text-xs text-on-surface-variant">Hyperlocal Platform Manager</p>
+        </div>
+        <nav class="flex flex-col gap-2 flex-1">
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-white font-medium text-sm w-full text-left transition-colors">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard & Verification
+            </button>
+            <button onclick="switchTab('dispatch')" id="tab-dispatch" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-medium text-sm w-full text-left transition-colors">
+                <span class="material-symbols-outlined">map</span>
+                Live Dispatch Monitor
+            </button>
+            <button onclick="switchTab('analytics')" id="tab-analytics" class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high font-medium text-sm w-full text-left transition-colors">
+                <span class="material-symbols-outlined">insights</span>
+                AI & Demand Analytics
+            </button>
+        </nav>
+        <div class="p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/40">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                <div>
+                    <p class="text-xs font-bold text-on-surface">FastAPI AI Engine</p>
+                    <p class="text-[11px] text-green-700 font-semibold" id="backend-status">Connected (127.0.0.1:8000)</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 ml-64 flex flex-col min-h-screen">
+        <!-- Top Navigation Bar -->
+        <header class="bg-surface border-b border-outline-variant/40 sticky top-0 z-30 px-6 py-4 flex justify-between items-center shadow-sm">
+            <div class="w-96 relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+                <input type="text" id="global-search" oninput="handleSearch()" class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-primary" placeholder="Search workers, bookings, or categories..."/>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="relative p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full"></span>
+                </button>
+                <div class="flex items-center gap-3 border-l pl-4 border-outline-variant">
+                    <div class="w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-sm">
+                        AD
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-on-surface">Super Admin</p>
+                        <p class="text-[11px] text-on-surface-variant">Koramangala Hub</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Body Content -->
+        <div class="p-6 flex-1 max-w-7xl mx-auto w-full space-y-6">
+            
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="space-y-6">
+                <!-- Metrics Bar -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm">
+                        <div class="flex items-center gap-2 text-on-surface-variant mb-2">
+                            <span class="material-symbols-outlined text-primary">engineering</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Total Professionals</span>
+                        </div>
+                        <p class="text-3xl font-bold text-primary" id="metric-pros">0</p>
+                        <p class="text-xs text-green-600 font-semibold mt-1" id="metric-pros-status">Active verified workers</p>
+                    </div>
+                    <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm">
+                        <div class="flex items-center gap-2 text-on-surface-variant mb-2">
+                            <span class="material-symbols-outlined text-primary">calendar_today</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Active Bookings</span>
+                        </div>
+                        <p class="text-3xl font-bold text-primary" id="metric-bookings">0</p>
+                        <p class="text-xs text-green-600 font-semibold mt-1" id="metric-accuracy">Live database bookings</p>
+                    </div>
+                    <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm">
+                        <div class="flex items-center gap-2 text-on-surface-variant mb-2">
+                            <span class="material-symbols-outlined text-primary">payments</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Total Booking Volume</span>
+                        </div>
+                        <p class="text-3xl font-bold text-primary" id="metric-gmv">₹0</p>
+                        <p class="text-xs text-on-surface-variant font-semibold mt-1">Platform processed orders</p>
+                    </div>
+                    <div class="bg-surface-container-lowest p-5 rounded-2xl border border-outline-variant/40 shadow-sm">
+                        <div class="flex items-center gap-2 text-on-surface-variant mb-2">
+                            <span class="material-symbols-outlined text-amber-600">verified_user</span>
+                            <span class="text-xs font-bold uppercase tracking-wider">Pending Verification</span>
+                        </div>
+                        <p class="text-3xl font-bold text-amber-600" id="metric-pending">0</p>
+                        <p class="text-xs text-on-surface-variant font-semibold mt-1">Worker applications</p>
+                    </div>
+                </div>
+
+                <!-- Worker Verification Queue -->
+                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-on-surface">Worker Registration Verification Queue</h2>
+                            <p class="text-xs text-on-surface-variant">Review submitted worker applications and government identity credentials</p>
+                        </div>
+                        <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full" id="queue-badge">3 Pending Review</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low text-xs font-bold uppercase tracking-wider border-b">
+                                    <th class="p-3">Applicant Name</th>
+                                    <th class="p-3">Category & Trade</th>
+                                    <th class="p-3">Experience</th>
+                                    <th class="p-3">Uploaded Document</th>
+                                    <th class="p-3">Submitted Rate</th>
+                                    <th class="p-3 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="verification-table-body" class="divide-y border-b">
+                                <!-- Dynamically populated by admin_app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Dispatch Monitor View -->
+            <div id="view-dispatch" class="hidden space-y-6">
+                <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-bold text-on-surface">Live Hyperlocal Booking & AI Dispatch Feed</h2>
+                        <span class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">● Live Real-Time Updates</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low text-xs font-bold uppercase tracking-wider border-b">
+                                    <th class="p-3">Booking ID</th>
+                                    <th class="p-3">Customer</th>
+                                    <th class="p-3">Assigned Worker</th>
+                                    <th class="p-3">Service Category</th>
+                                    <th class="p-3">AI Match Score</th>
+                                    <th class="p-3">Current Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dispatch-table-body" class="divide-y border-b">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="view-analytics" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+                        <h3 class="text-base font-bold text-on-surface mb-3 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">auto_awesome</span>
+                            FastAPI Problem Classifier Accuracy
+                        </h3>
+                        <p class="text-sm text-on-surface-variant mb-4">NLP text diagnosis category mapping vs actual worker confirmation.</p>
+                        <div class="h-48 bg-primary-container/5 rounded-xl flex items-center justify-center border border-dashed border-primary/30">
+                            <div class="text-center">
+                                <p class="text-4xl font-extrabold text-primary">96.8%</p>
+                                <p class="text-xs text-on-surface-variant mt-1">Based on 1,420 automated problem diagnoses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/40 shadow-sm">
+                        <h3 class="text-base font-bold text-on-surface mb-3">Service Demand Distribution</h3>
+                        <p class="text-sm text-on-surface-variant mb-4">Current demand volume across major trade categories.</p>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>Plumbing</span><span>38%</span></div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary rounded-full" style="width: 38%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>Electrical</span><span>27%</span></div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full"><div class="h-2 bg-primary-container rounded-full" style="width: 27%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>AC Repair</span><span>22%</span></div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full"><div class="h-2 bg-green-600 rounded-full" style="width: 22%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>Cleaning & Carpentry</span><span>13%</span></div>
+                                <div class="w-full h-2 bg-gray-200 rounded-full"><div class="h-2 bg-amber-500 rounded-full" style="width: 13%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="admin_app.js"></script>
+</body>
+</html>

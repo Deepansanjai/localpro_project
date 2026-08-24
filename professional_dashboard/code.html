@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Professional Dashboard - LocalPro</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#f2f0f0",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "surface-container": "#f0eded",
+                      "secondary-container": "#e0e3e6",
+                      "on-primary-fixed": "#000767",
+                      "surface": "#fbf9f8",
+                      "on-background": "#1b1c1c",
+                      "tertiary-fixed-dim": "#88d982",
+                      "on-tertiary-fixed": "#002204",
+                      "surface-container-highest": "#e4e2e1",
+                      "on-error": "#ffffff",
+                      "primary": "#000666",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary": "#ffffff",
+                      "surface-variant": "#e4e2e1",
+                      "outline-variant": "#c6c5d4",
+                      "surface-container-high": "#eae8e7",
+                      "tertiary-container": "#003909",
+                      "error": "#ba1a1a",
+                      "secondary": "#5b5f61",
+                      "secondary-fixed": "#e0e3e6",
+                      "on-tertiary-fixed-variant": "#005312",
+                      "tertiary-fixed": "#a3f69c",
+                      "tertiary": "#002103",
+                      "on-secondary-container": "#626567",
+                      "on-tertiary-container": "#5aa958",
+                      "inverse-surface": "#303030",
+                      "secondary-fixed-dim": "#c4c7ca",
+                      "on-surface-variant": "#454652",
+                      "on-primary": "#ffffff",
+                      "on-surface": "#1b1c1c",
+                      "surface-container-low": "#f5f3f3",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#44474a",
+                      "primary-container": "#1a237e",
+                      "on-primary-container": "#8690ee",
+                      "on-secondary-fixed": "#191c1e",
+                      "background": "#fbf9f8",
+                      "surface-bright": "#fbf9f8",
+                      "surface-tint": "#4c56af",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#343d96",
+                      "outline": "#767683",
+                      "primary-fixed": "#e0e0ff",
+                      "inverse-primary": "#bdc2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "sm": "12px",
+                      "xxl": "48px",
+                      "xl": "32px",
+                      "container-max": "1280px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "label-sm": ["Inter"],
+                      "title-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #68D391; /* A standard success green, as theme lacks a distinct solid bright green */
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #68D391;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface fixed top-0 w-full z-50 flex justify-between items-center px-gutter py-base max-w-container-max mx-auto shadow-sm h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">LocalPro</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-surface-container-highest">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling male service technician, well-lit, wearing a clean uniform, set against a neutral light grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDddpA80St0zm0ASNt0bmPlvllW45DPpWFs2SSNyNml2O3R-BXM_jcLlp_NqtJemL0pIk-DGkKedRcvvMUy3t1fz-CXuVetdOox_pOk95alTlXZIa_LoE4hX-suIEkqKCXp8gp4YcsXb3WwD1Ap5sjl8C0D0OYYk00YMR1AcGMwZpvDA7UYnmJ8cOOtBw9AoTgcb56m8OHk_xGqOQvcZICPweIolja3R4Iksu8FieNYSDuIbFtajlvG"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pt-20 px-4 md:px-gutter max-w-container-max mx-auto flex flex-col gap-6">
+<!-- Header & Availability Section -->
+<section class="flex justify-between items-center">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Good morning, Rajesh</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Ready for today's jobs?</p>
+</div>
+<div class="flex flex-col items-end">
+<!-- Toggle Switch -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0 right-0 border-green-400 transition-transform duration-300" id="toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-green-400 cursor-pointer" for="toggle"></label>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary mt-1 font-semibold">Available</span>
+</div>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Earnings -->
+<div class="bg-surface-container-lowest rounded-[16px] p-4 shadow-[0px_2px_4px_rgba(26,35,126,0.05)] flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Today's Earnings</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">₹1,200</div>
+</div>
+<!-- Pending Requests -->
+<div class="bg-surface-container-lowest rounded-[16px] p-4 shadow-[0px_2px_4px_rgba(26,35,126,0.05)] flex flex-col gap-2">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">pending_actions</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Pending</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">2</div>
+</div>
+<!-- Active Jobs -->
+<div class="bg-surface-container-lowest rounded-[16px] p-4 shadow-[0px_2px_4px_rgba(26,35,126,0.05)] flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">build</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Active Jobs</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">1</div>
+</div>
+<!-- Rating -->
+<div class="bg-surface-container-lowest rounded-[16px] p-4 shadow-[0px_2px_4px_rgba(26,35,126,0.05)] flex flex-col gap-2">
+<div class="flex items-center gap-2 text-yellow-600">
+<span class="material-symbols-outlined">star</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Rating</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">4.9</div>
+</div>
+</section>
+<!-- Active Job Card -->
+<section>
+<h2 class="font-title-lg text-title-lg text-on-surface mb-3">Current Assignment</h2>
+<div class="bg-surface-container-lowest rounded-[16px] p-5 shadow-[0px_8px_16px_rgba(26,35,126,0.08)] border border-primary-fixed flex flex-col gap-4 relative overflow-hidden">
+<!-- Decorative Accent -->
+<div class="absolute top-0 left-0 w-full h-1 bg-primary-container"></div>
+<div class="flex justify-between items-start">
+<div>
+<div class="inline-flex items-center gap-1 bg-primary-fixed-dim text-on-primary-fixed px-2 py-1 rounded-full mb-2">
+<span class="font-label-sm text-label-sm">In Progress</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight">AC Repair</h3>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Indiranagar, Bangalore
+                        </p>
+</div>
+<div class="bg-surface-container p-2 rounded-lg text-center">
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Time</span>
+<span class="block font-label-lg text-label-lg text-on-surface">10:30 AM</span>
+</div>
+</div>
+<div class="flex gap-3 mt-2">
+<button class="flex-1 bg-primary text-on-primary rounded-[8px] py-3 px-4 font-label-lg text-label-lg flex justify-center items-center gap-2 hover:bg-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined">directions_car</span>
+                        Start Travel
+                    </button>
+<button class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-[8px] flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Pending Requests List -->
+<section>
+<h2 class="font-title-lg text-title-lg text-on-surface mb-3">New Requests (2)</h2>
+<div class="flex flex-col gap-3">
+<!-- Request 1 -->
+<div class="bg-surface-container-lowest rounded-[12px] p-4 shadow-[0px_2px_4px_rgba(26,35,126,0.05)] border border-outline-variant flex flex-col gap-3">
+<div class="flex justify-between">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Washing Machine Repair</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">distance</span> 2.5 km away • Koramangala
+                            </p>
+</div>
+<span class="font-label-lg text-label-lg text-primary">₹800</span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-on-primary rounded-[8px] py-2 font-label-sm text-label-sm hover:bg-primary-container transition-colors">Accept</button>
+<button class="flex-1 border border-outline text-on-surface-variant rounded-[8px] py-2 font-label-sm text-label-sm hover:bg-surface-container transition-colors">Reject</button>
+</div>
+</div>
+<!-- Request 2 -->
+<div class="bg-surface-container-lowest rounded-[12px] p-4 shadow-[0px_2px_4px_rgba(26,35,126,0.05)] border border-outline-variant flex flex-col gap-3">
+<div class="flex justify-between">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Geyser Installation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">distance</span> 4.1 km away • HSR Layout
+                            </p>
+</div>
+<span class="font-label-lg text-label-lg text-primary">₹500</span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-on-primary rounded-[8px] py-2 font-label-sm text-label-sm hover:bg-primary-container transition-colors">Accept</button>
+<button class="flex-1 border border-outline text-on-surface-variant rounded-[8px] py-2 font-label-sm text-label-sm hover:bg-surface-container transition-colors">Reject</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 rounded-t-xl md:hidden">
+<!-- Active: Home (Mapping to Dashboard Intent) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 hover:text-primary transition-all scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mb-1">event_note</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all relative" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI Help</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mb-1">chat_bubble</span>
+<span class="font-label-sm text-label-sm">Messages</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+</body></html>

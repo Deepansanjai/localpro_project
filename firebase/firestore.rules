@@ -1,0 +1,69 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User Profiles & Subcollections (Addresses, Payment Methods, Settings)
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Worker Profiles, Verifications & Live Location Tracking
+    match /workers/{workerId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if request.auth != null && request.auth.token.admin == true;
+
+      match /currentLocation/{docId} {
+        allow read: if true;
+        allow write: if true;
+      }
+    }
+
+    // Professional Profiles & Verification Records
+    match /professionals/{professionalId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if request.auth != null && request.auth.token.admin == true;
+    }
+    
+    // Job Bookings & Real-Time Tracking Matches
+    match /jobs/{jobId} {
+      allow read: if true;
+      allow create, update: if true;
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if true;
+      allow create, update: if true;
+    }
+    
+    // OTP Verifications & Connection Diagnostics
+    match /email_otp_verifications/{email} {
+      allow read, write: if true;
+    }
+    match /connectionDiagnostics/{docId} {
+      allow read, write: if true;
+    }
+    
+    // Service Categories
+    match /categories/{catId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+    
+    // Reviews & Ratings (Customer-only, authenticated customer can only write their own review)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null 
+        && request.resource.data.customerId == request.auth.uid 
+        && request.resource.data.rating is number 
+        && request.resource.data.rating >= 1.0 
+        && request.resource.data.rating <= 5.0;
+      allow update, delete: if request.auth != null && (resource.data.customerId == request.auth.uid || request.auth.token.admin == true);
+    }
+  }
+}

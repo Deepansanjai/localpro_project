@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalPro - Onboarding</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f2f0f0",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "surface-container": "#f0eded",
+                        "secondary-container": "#e0e3e6",
+                        "on-primary-fixed": "#000767",
+                        "surface": "#fbf9f8",
+                        "on-background": "#1b1c1c",
+                        "tertiary-fixed-dim": "#88d982",
+                        "on-tertiary-fixed": "#002204",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-error": "#ffffff",
+                        "primary": "#000666",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e4e2e1",
+                        "outline-variant": "#c6c5d4",
+                        "surface-container-high": "#eae8e7",
+                        "tertiary-container": "#003909",
+                        "error": "#ba1a1a",
+                        "secondary": "#5b5f61",
+                        "secondary-fixed": "#e0e3e6",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "tertiary-fixed": "#a3f69c",
+                        "tertiary": "#002103",
+                        "on-secondary-container": "#626567",
+                        "on-tertiary-container": "#5aa958",
+                        "inverse-surface": "#303030",
+                        "secondary-fixed-dim": "#c4c7ca",
+                        "on-surface-variant": "#454652",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-low": "#f5f3f3",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#44474a",
+                        "primary-container": "#1a237e",
+                        "on-primary-container": "#8690ee",
+                        "on-secondary-fixed": "#191c1e",
+                        "background": "#fbf9f8",
+                        "surface-bright": "#fbf9f8",
+                        "surface-tint": "#4c56af",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#343d96",
+                        "outline": "#767683",
+                        "primary-fixed": "#e0e0ff",
+                        "inverse-primary": "#bdc2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "xxl": "48px",
+                        "xl": "32px",
+                        "container-max": "1280px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Inter"],
+                        "title-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center font-sans antialiased overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Main Container -->
+<main class="w-full max-w-[480px] h-[884px] mx-auto bg-surface-container-lowest flex flex-col relative shadow-[0px_12px_32px_rgba(26,35,126,0.12)] sm:h-[751px] sm:rounded-xl sm:my-8 overflow-hidden">
+<!-- Header (Skip Button) -->
+<header class="w-full flex justify-end p-md z-10">
+<button class="text-on-surface-variant font-label-lg text-label-lg px-md py-sm rounded-full hover:bg-surface-container-low transition-colors duration-200">
+                Skip
+            </button>
+</header>
+<!-- Illustration Area -->
+<div class="flex-1 w-full flex items-center justify-center p-xl relative min-h-[353px]">
+<!-- Decorative Background Blob -->
+<div class="absolute inset-0 bg-primary-fixed-dim/20 rounded-full blur-3xl w-64 h-64 mx-auto top-1/2 -translate-y-1/2 -z-10"></div>
+<img class="w-full max-w-[280px] object-contain drop-shadow-xl animate-[float_4s_ease-in-out_infinite]" data-alt="A clean, modern, flat-vector illustration of a homeowner happily using a smartphone app. The scene is brightly lit, using a primarily blue and white color palette with soft gray accents, matching a professional corporate startup aesthetic. The user is drawn with clean lines and rounded shapes, conveying ease and trust while finding home services." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4002VpI0SrQ4M-kzQtdv39zKaES2jlAD3MkvvWXmfAQckk5nab5zDNkoCeBqAEyff6p0xe98QZ7jtpNizeJGVI-zcji10SV5_QwoCHPNLxmzmI8DuTD9sIZLEU5eETKBfL1x0AwqLaBe3zhg883lrkmXyqtOo9HOaQd1Yu9ZRmzzHZ3su2F0tlLeEJjTZgFaKvolch9i8yCJrH9TCS8N7G6ibJ-9y3T5wiI1QkiKZHvwS7VC4M5db"/>
+</div>
+<!-- Content Area -->
+<div class="w-full px-gutter pb-xxl flex flex-col items-center text-center z-10 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest to-transparent pt-xl">
+<!-- Page Indicator -->
+<div class="flex items-center gap-xs mb-lg">
+<div class="w-6 h-2 bg-primary rounded-full"></div>
+<div class="w-2 h-2 bg-outline-variant rounded-full transition-all duration-300"></div>
+<div class="w-2 h-2 bg-outline-variant rounded-full transition-all duration-300"></div>
+</div>
+<!-- Text Content -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background mb-sm">
+                Tell Us What You Need
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-sm">
+                Describe your problem naturally and let LocalPro understand what service you need.
+            </p>
+<!-- Continue Button -->
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-sm px-lg rounded-lg shadow-sm hover:shadow-[0px_8px_16px_rgba(26,35,126,0.15)] hover:bg-primary/90 transition-all duration-200 flex items-center justify-center gap-xs group active:scale-95">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform duration-200" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</main>
+<style>
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</body></html>

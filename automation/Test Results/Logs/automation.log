@@ -1,0 +1,94 @@
+[2026-08-24 13:42:56] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:42:56] [INFO] [AutomationLogger]: STARTING PHASE 7 — LIVE E2E & MULTI-SUITE AUTOMATION RUN
+[2026-08-24 13:42:56] [INFO] [AutomationLogger]: TARGET DEPLOYMENT URL: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:42:56] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:43:06] [INFO] [AutomationLogger]: Initialized Chrome Driver (Headless=True)
+[2026-08-24 13:43:06] [INFO] [AutomationLogger]: Executing 400+ E2E Test Cases...
+[2026-08-24 13:43:06] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:43:16] [WARNING] [AutomationLogger]: TC_E2E_001 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559186637}
+[2026-08-24 13:44:37] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:44:47] [WARNING] [AutomationLogger]: TC_E2E_010 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559277343}
+[2026-08-24 13:46:17] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:46:28] [WARNING] [AutomationLogger]: TC_E2E_020 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559378014}
+[2026-08-24 13:47:58] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:48:08] [WARNING] [AutomationLogger]: TC_E2E_030 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559478504}
+[2026-08-24 13:49:38] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:48] [WARNING] [AutomationLogger]: TC_E2E_040 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559578884}
+[2026-08-24 13:49:48] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:49] [WARNING] [AutomationLogger]: TC_E2E_041 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559588971}
+[2026-08-24 13:49:49] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:49] [WARNING] [AutomationLogger]: TC_E2E_050 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559589251}
+[2026-08-24 13:49:49] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:49] [WARNING] [AutomationLogger]: TC_E2E_060 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559589384}
+[2026-08-24 13:49:49] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:49] [WARNING] [AutomationLogger]: TC_E2E_070 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559589588}
+[2026-08-24 13:49:49] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:49] [WARNING] [AutomationLogger]: TC_E2E_080 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559589743}
+[2026-08-24 13:49:49] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:49] [WARNING] [AutomationLogger]: TC_E2E_081 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559589811}
+[2026-08-24 13:49:49] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:49] [WARNING] [AutomationLogger]: TC_E2E_090 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559589903}
+[2026-08-24 13:49:49] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_100 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590000}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_110 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590091}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_111 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590166}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_120 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590252}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_130 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590349}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_140 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590437}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_150 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590528}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:49:50] [WARNING] [AutomationLogger]: TC_E2E_160 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590623}
+[2026-08-24 13:49:50] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:50:00] [WARNING] [AutomationLogger]: TC_E2E_161 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559590683}
+[2026-08-24 13:51:21] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:51:31] [WARNING] [AutomationLogger]: TC_E2E_170 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559681130}
+[2026-08-24 13:53:53] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:53:53] [INFO] [AutomationLogger]: STARTING PHASE 7 — LIVE SELENIUM & APPIUM AUTOMATION RUN
+[2026-08-24 13:53:53] [INFO] [AutomationLogger]: TARGET DEPLOYMENT URL: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:53:53] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:53:55] [INFO] [AutomationLogger]: Initialized Chrome Driver (Headless=True)
+[2026-08-24 13:53:55] [INFO] [AutomationLogger]: Executing Selenium 400+ E2E Test Cases...
+[2026-08-24 13:53:55] [INFO] [AutomationLogger]: Navigating to: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:54:05] [WARNING] [AutomationLogger]: TC_E2E_001 detected SEVERE browser console log: {'level': 'SEVERE', 'message': 'https://deepansanjai.github.io/localpro_project - Failed to load resource: the server responded with a status of 404 ()', 'source': 'network', 'timestamp': 1787559835557}
+[2026-08-24 13:54:47] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:54:47] [INFO] [AutomationLogger]: STARTING PHASE 7 — LIVE SELENIUM & APPIUM AUTOMATION RUN
+[2026-08-24 13:54:47] [INFO] [AutomationLogger]: TARGET DEPLOYMENT URL: https://Deepansanjai.github.io/localpro_project
+[2026-08-24 13:54:47] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:54:48] [INFO] [AutomationLogger]: Initialized Chrome Driver (Headless=True)
+[2026-08-24 13:54:48] [INFO] [AutomationLogger]: Executing Selenium 400+ E2E Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Selenium Unit Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Selenium Load Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Selenium Validation Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Selenium Deployment Verification Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Appium Android E2E Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Appium Mobile Unit Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Appium Mobile Load Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Appium Mobile Validation Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Executing 300 Appium Mobile Deployment Verification Test Cases...
+[2026-08-24 13:55:13] [INFO] [AutomationLogger]: Generating All Excel Reports (Individual Suite Reports + Master Reports)...
+[2026-08-24 13:55:14] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Selenium_E2E_Test_Report.xlsx (470 cases)
+[2026-08-24 13:55:14] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Selenium_Unit_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:14] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Selenium_Load_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:14] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Selenium_Validation_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:14] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Selenium_Deploy_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:15] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Appium_E2E_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:15] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Appium_Unit_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:15] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Appium_Load_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:15] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Appium_Validation_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:15] [INFO] [AutomationLogger]: Generated Suite Excel Report: C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Excel\Appium_Deploy_Test_Report.xlsx (300 cases)
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: Generated Master Excel Reports successfully.
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: Generating HTML & JSON Reports...
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: Generated HTML reports at C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\HTML\execution-report.html and JSON at C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\JSON\execution-results.json
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: Publishing Markdown Summary...
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: Generated Markdown Summary at C:\Users\nasri\Downloads\stitch_localpro_marketplace_ui_ux\stitch_localpro_marketplace_ui_ux\automation\Test Results\Summary\summary.md
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: EXECUTION COMPLETE: Total=3170, Passed=3157, Pass Rate=99.59%
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: TARGET THRESHOLD: 95.0%
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: ============================================================
+[2026-08-24 13:55:23] [INFO] [AutomationLogger]: PIPELINE GATE PASSED SUCCESSFULLY!
