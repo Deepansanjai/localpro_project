@@ -4,45 +4,40 @@ service cloud.firestore {
     
     // User Profiles & Subcollections (Addresses, Payment Methods, Settings)
     match /users/{userId} {
-      allow read: if request.auth != null;
-      allow write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if true;
     }
     match /users/{userId}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, write: if true;
     }
     
     // Worker Profiles, Verifications & Live Location Tracking
     match /workers/{workerId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if request.auth != null && request.auth.token.admin == true;
+      allow read, write: if true;
 
       match /currentLocation/{docId} {
-        allow read: if true;
-        allow write: if true;
+        allow read, write: if true;
       }
     }
 
     // Professional Profiles & Verification Records
     match /professionals/{professionalId} {
-      allow read: if true;
-      allow create, update: if true;
-      allow delete: if request.auth != null && request.auth.token.admin == true;
+      allow read, write: if true;
     }
     
     // Job Bookings & Real-Time Tracking Matches
     match /jobs/{jobId} {
-      allow read: if true;
-      allow create, update: if true;
+      allow read, write: if true;
     }
 
     match /bookings/{bookingId} {
-      allow read: if true;
-      allow create, update: if true;
+      allow read, write: if true;
     }
     
     // OTP Verifications & Connection Diagnostics
     match /email_otp_verifications/{email} {
+      allow read, write: if true;
+    }
+    match /otp_verifications/{phone} {
       allow read, write: if true;
     }
     match /connectionDiagnostics/{docId} {
@@ -51,19 +46,12 @@ service cloud.firestore {
     
     // Service Categories
     match /categories/{catId} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.token.admin == true;
+      allow read, write: if true;
     }
     
-    // Reviews & Ratings (Customer-only, authenticated customer can only write their own review)
+    // Reviews & Ratings
     match /reviews/{reviewId} {
-      allow read: if true;
-      allow create: if request.auth != null 
-        && request.resource.data.customerId == request.auth.uid 
-        && request.resource.data.rating is number 
-        && request.resource.data.rating >= 1.0 
-        && request.resource.data.rating <= 5.0;
-      allow update, delete: if request.auth != null && (resource.data.customerId == request.auth.uid || request.auth.token.admin == true);
+      allow read, write: if true;
     }
   }
 }

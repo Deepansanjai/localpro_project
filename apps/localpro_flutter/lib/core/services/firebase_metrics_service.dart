@@ -599,7 +599,7 @@ class FirebaseMetricsService {
     try {
       if (Firebase.apps.isNotEmpty) {
         final firestore = FirebaseFirestore.instance;
-        // Search by email in professionals
+        // Search by email in professionals, workers, users
         if (cleanId.contains('@')) {
           final snap = await firestore.collection('professionals').where('email', isEqualTo: cleanId).limit(1).get();
           if (snap.docs.isNotEmpty) return snap.docs.first.data();
@@ -609,23 +609,22 @@ class FirebaseMetricsService {
 
           final userSnap = await firestore.collection('users').where('email', isEqualTo: cleanId).limit(1).get();
           if (userSnap.docs.isNotEmpty) {
-            final uData = userSnap.docs.first.data();
-            if (uData['role'] == 'professional' || uData['role'] == 'worker' || uData['isWorkerRegistered'] == true) {
-              return uData;
-            }
+            return userSnap.docs.first.data();
           }
         }
 
-        // Search by phone in professionals / workers / users
+        // Search by phone in professionals / workers / users using phone format variants
         if (phoneDigits.isNotEmpty) {
-          final snap = await firestore.collection('professionals').where('phone', isEqualTo: cleanId).limit(1).get();
+          final phoneVariants = [cleanId, phoneDigits, '+91$phoneDigits', '91$phoneDigits'];
+
+          final snap = await firestore.collection('professionals').where('phone', whereIn: phoneVariants).limit(1).get();
           if (snap.docs.isNotEmpty) return snap.docs.first.data();
 
-          final snap2 = await firestore.collection('professionals').where('phone', isEqualTo: phoneDigits).limit(1).get();
-          if (snap2.docs.isNotEmpty) return snap2.docs.first.data();
-
-          final wSnap = await firestore.collection('workers').where('phone', isEqualTo: phoneDigits).limit(1).get();
+          final wSnap = await firestore.collection('workers').where('phone', whereIn: phoneVariants).limit(1).get();
           if (wSnap.docs.isNotEmpty) return wSnap.docs.first.data();
+
+          final uSnap = await firestore.collection('users').where('phone', whereIn: phoneVariants).limit(1).get();
+          if (uSnap.docs.isNotEmpty) return uSnap.docs.first.data();
         }
       }
     } catch (e) {
@@ -855,7 +854,6 @@ class FirebaseMetricsService {
 
     return FirebaseFirestore.instance
         .collection('workers')
-        .where('isAvailable', isEqualTo: true)
         .snapshots()
         .map((snapshot) {
       final List<WorkerProfile> availableWorkers = [];
@@ -863,7 +861,7 @@ class FirebaseMetricsService {
 
       for (final doc in snapshot.docs) {
         final data = doc.data();
-        final isOnline = data['isOnline'] == true || data['isAvailable'] == true;
+        final isOnline = data['isOnline'] == true || data['isAvailable'] == true || data['availabilityStatus'] == 'available';
         if (!isOnline) continue;
 
         final activeBookingId = data['activeBookingId'] as String? ?? '';
@@ -872,7 +870,7 @@ class FirebaseMetricsService {
         final lastSeenRaw = data['lastSeenAt'] ?? data['updatedAt'];
         if (lastSeenRaw is Timestamp) {
           final diffMins = now.difference(lastSeenRaw.toDate()).inMinutes;
-          if (diffMins > 15) continue;
+          if (diffMins > 60) continue;
         }
 
         final w = WorkerProfile.fromJson({'id': doc.id, 'uid': doc.id, ...data});

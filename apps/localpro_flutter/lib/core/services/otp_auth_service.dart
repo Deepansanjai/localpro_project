@@ -533,54 +533,36 @@ class OtpAuthService {
     if (cleanId.isEmpty) return null;
 
     final phone = normalizePhone(cleanId);
+    final phoneDigits = cleanId.replaceAll(RegExp(r'\D'), '');
 
     try {
       if (Firebase.apps.isNotEmpty) {
         final firestore = FirebaseFirestore.instance;
 
-        // Check professionals collection first
-        final proSnap = await firestore
-            .collection('professionals')
-            .where('phone', isEqualTo: phone)
-            .limit(1)
-            .get();
-        if (proSnap.docs.isNotEmpty) {
-          return proSnap.docs.first.data();
-        }
-
+        // 1. Query by Email across users, professionals, workers
         if (cleanId.contains('@')) {
-          final proEmailSnap = await firestore
-              .collection('professionals')
-              .where('email', isEqualTo: cleanId)
-              .limit(1)
-              .get();
-          if (proEmailSnap.docs.isNotEmpty) {
-            return proEmailSnap.docs.first.data();
-          }
+          final emailUsers = await firestore.collection('users').where('email', isEqualTo: cleanId).limit(1).get();
+          if (emailUsers.docs.isNotEmpty) return emailUsers.docs.first.data();
+
+          final emailPros = await firestore.collection('professionals').where('email', isEqualTo: cleanId).limit(1).get();
+          if (emailPros.docs.isNotEmpty) return emailPros.docs.first.data();
+
+          final emailWorkers = await firestore.collection('workers').where('email', isEqualTo: cleanId).limit(1).get();
+          if (emailWorkers.docs.isNotEmpty) return emailWorkers.docs.first.data();
         }
 
-        // Query users by Email
-        if (cleanId.contains('@')) {
-          final emailSnap = await firestore
-              .collection('users')
-              .where('email', isEqualTo: cleanId)
-              .limit(1)
-              .get();
+        // 2. Query by Phone across users, professionals, workers using all phone format variants
+        if (phoneDigits.isNotEmpty) {
+          final phoneVariants = [cleanId, phone, phoneDigits, '+91$phoneDigits', '91$phoneDigits'];
 
-          if (emailSnap.docs.isNotEmpty) {
-            return emailSnap.docs.first.data();
-          }
-        }
+          final userPhoneSnap = await firestore.collection('users').where('phone', whereIn: phoneVariants).limit(1).get();
+          if (userPhoneSnap.docs.isNotEmpty) return userPhoneSnap.docs.first.data();
 
-        // Query users by Phone
-        final phoneSnap = await firestore
-            .collection('users')
-            .where('phone', isEqualTo: phone)
-            .limit(1)
-            .get();
+          final proPhoneSnap = await firestore.collection('professionals').where('phone', whereIn: phoneVariants).limit(1).get();
+          if (proPhoneSnap.docs.isNotEmpty) return proPhoneSnap.docs.first.data();
 
-        if (phoneSnap.docs.isNotEmpty) {
-          return phoneSnap.docs.first.data();
+          final workerPhoneSnap = await firestore.collection('workers').where('phone', whereIn: phoneVariants).limit(1).get();
+          if (workerPhoneSnap.docs.isNotEmpty) return workerPhoneSnap.docs.first.data();
         }
       }
     } catch (e) {
@@ -594,7 +576,7 @@ class OtpAuthService {
       for (final key in keys) {
         if (key.startsWith('profile_phone_')) {
           final savedPhone = normalizePhone(prefs.getString(key) ?? '');
-          if (savedPhone == phone) {
+          if (savedPhone == phone || (phoneDigits.isNotEmpty && savedPhone.contains(phoneDigits))) {
             final uid = key.replaceFirst('profile_phone_', '');
             return {
               'uid': uid,
